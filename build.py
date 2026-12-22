@@ -343,7 +343,7 @@ resources = f'''
 <section class="wrap" style="padding-bottom:56px"><div class="sagebg split" style="border-radius:32px;padding:48px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
 <div style="display:flex;justify-content:center"><div class="book" style="box-shadow:20px 24px 0 var(--ink)"><div><div class="t">The Openness Guide for Adoptive Parents</div><div class="s">What You Should Know About Open Adoption</div></div><div class="a">Lanette J. Nelson</div></div></div>
 <div class="stack" style="gap:18px"><span class="pill ink" style="align-self:flex-start;font-size:13px">The book</span>
-<h2 class="h2" style="font-size:40px">The book Lanette wishes we’d had when we adopted our first child</h2>
+<h2 class="h2" style="font-size:40px">What we wish we had known when we adopted our first child</h2>
 <ul class="serif" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.5"><li>The roles you play beyond “mom” or “dad”: advocate, protector and connector</li><li>Honest questions to work through before and after you adopt</li><li>Grounded in the voices of adoptees and birth parents</li><li>All proceeds go right back into the podcast</li></ul>
 <div class="chiprow" style="align-items:center"><a class="btn ink" href="{AMAZON}">Get it on Amazon</a><span class="small">Paperback &amp; Kindle</span></div></div>
 </div></section>
