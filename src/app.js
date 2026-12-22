@@ -55,13 +55,26 @@
     upd();
   }
 
-  // contact form -> email
+  // contact form -> sends to the podcast inbox via FormSubmit (falls back to email app)
   var cf=$('#contact-form');
   if(cf){cf.addEventListener('submit',function(e){e.preventDefault();
     var n=$('#nm').value,em=$('#em').value,ab=$('#ab').value,ms=$('#ms').value;
-    var body=ms+'\n\n— '+n+(em?' ('+em+')':'');
-    location.href='mailto:openadoptionproject@gmail.com?subject='+encodeURIComponent(ab+(n?' — '+n:''))+'&body='+encodeURIComponent(body);
-    $('#cf-status').hidden=false;
+    var st=$('#cf-status'),btn=cf.querySelector('button[type=submit]');
+    if(($('#cf-hp')||{}).value)return;
+    var show=function(msg,ok){st.textContent=msg;st.style.background=ok?'var(--sage-l)':'#FCEDE6';st.style.color=ok?'var(--leaf-d)':'var(--ink)';st.hidden=false;};
+    var mail=function(){location.href='mailto:openadoptionproject@gmail.com?subject='+encodeURIComponent(ab+(n?' — '+n:''))+'&body='+encodeURIComponent(ms+'\n\n— '+n+(em?' ('+em+')':''));};
+    btn.disabled=true;btn.textContent='Sending…';
+    fetch('https://formsubmit.co/ajax/openadoptionproject@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:n,email:em,topic:ab,message:ms,_subject:'Website message: '+ab+(n?' — '+n:''),_replyto:em,_template:'table',_captcha:'false'})})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return r.ok&&String(j.success)!=='false';});})
+    .then(function(ok){
+      if(ok){cf.reset();show('Thanks! Your message was sent. We read every message and will get back to you soon.',true);btn.textContent='Sent ✓';}
+      else{throw 0;}
+    }).catch(function(){
+      btn.disabled=false;btn.textContent='Send message';
+      show('Sorry, your message didn’t go through. Please email us at openadoptionproject@gmail.com. We’ll open your email app with your message ready.',false);
+      mail();
+    });
   })}
 
   // copy link

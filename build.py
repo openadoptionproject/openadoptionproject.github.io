@@ -391,7 +391,8 @@ about = f'''
 <p class="serif" style="margin:0;font-size:18px">Email <a href="mailto:{EMAIL}">{EMAIL}</a></p>
 <div class="chiprow"><a class="btn line" href="{IG}" style="color:var(--ink)">Instagram</a><a class="btn line" href="{FB}" style="color:var(--ink)">Facebook</a></div></div>
 <form id="contact-form" class="card" style="padding:36px;gap:18px">
-<div id="cf-status" role="status" hidden style="background:var(--sage-l);color:var(--leaf-d);border-radius:16px;padding:18px 20px;font-weight:600">Your email app should open with your message ready to send. If it doesn’t, email us at {EMAIL}.</div>
+<div id="cf-status" role="status" hidden style="background:var(--sage-l);color:var(--leaf-d);border-radius:16px;padding:18px 20px;font-weight:600"></div>
+<input id="cf-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <div class="field"><label for="nm">Name</label><input id="nm" autocomplete="name" required></div>
 <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
 <div class="field"><label for="ab">What’s this about?</label><select id="ab"><option>I’d like to share my story on the show</option><option>Speaking or training request</option><option>Episode request or question</option><option>Something else</option></select></div>
