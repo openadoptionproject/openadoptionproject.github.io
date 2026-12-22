@@ -64,7 +64,8 @@
     var show=function(msg,ok){st.textContent=msg;st.style.background=ok?'var(--sage-l)':'#FCEDE6';st.style.color=ok?'var(--leaf-d)':'var(--ink)';st.hidden=false;};
     var mail=function(){location.href='mailto:openadoptionproject@gmail.com?subject='+encodeURIComponent(ab+(n?' — '+n:''))+'&body='+encodeURIComponent(ms+'\n\n— '+n+(em?' ('+em+')':''));};
     btn.disabled=true;btn.textContent='Sending…';
-    fetch('https://formsubmit.co/ajax/openadoptionproject@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    var ctl=window.AbortController?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort();},20000);
+    fetch('https://formsubmit.co/ajax/openadoptionproject@gmail.com',{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:n,email:em,topic:ab,message:ms,_subject:'Website message: '+ab+(n?' — '+n:''),_replyto:em,_template:'table',_captcha:'false'})})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return r.ok&&String(j.success)!=='false';});})
     .then(function(ok){
